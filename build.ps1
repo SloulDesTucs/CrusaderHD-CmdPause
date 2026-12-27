@@ -13,6 +13,10 @@ foreach ($file in @('GameDiscovery.ps1','Hotkeys.cs','mod-info.json','StartLaunc
 }
 Copy-Item -LiteralPath "$root\README.txt" -Destination $dist -Force
 Copy-Item -LiteralPath "$root\LICENSE" -Destination "$dist\LICENSE.txt" -Force
+$previousLicense = Join-Path $support 'LICENSE.txt'
+if (Test-Path -LiteralPath $previousLicense -PathType Leaf) {
+    Remove-Item -LiteralPath $previousLicense
+}
 Copy-Item -LiteralPath "$root\Changelog.txt" -Destination $dist -Force
 & $compiler /nologo /target:winexe "/out:$support\Hotkeys.exe" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Xml.dll "$root\support\Hotkeys.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Hotkeys compilation failed.' }
