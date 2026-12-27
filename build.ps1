@@ -11,7 +11,7 @@ New-Item -ItemType Directory -Force $support | Out-Null
 foreach ($file in @('GameDiscovery.ps1','Hotkeys.cs','mod-info.json','StartLauncher.ps1','TacticalPauseLauncher.ps1','CrusaderHD - CmdPause.cs')) {
     Copy-Item -LiteralPath (Join-Path "$root\support" $file) -Destination $support -Force
 }
-Copy-Item -LiteralPath "$root\README.md" -Destination $dist -Force
+Copy-Item -LiteralPath "$root\README.txt" -Destination $dist -Force
 Copy-Item -LiteralPath "$root\LICENSE" -Destination "$support\LICENSE.txt" -Force
 & $compiler /nologo /target:winexe "/out:$support\Hotkeys.exe" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Xml.dll "$root\support\Hotkeys.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Hotkeys compilation failed.' }

@@ -1,0 +1,55 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+    tags: [release]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compile and validate the package
+        shell: powershell
+        run: |
+          .\build.ps1
+          .\dist\support\TacticalPauseLauncher.ps1 -ValidateOnly
+          Compress-Archive -Path .\dist\* -DestinationPath .\CrusaderHD-CmdPause.zip
+          $hash = (Get-FileHash .\CrusaderHD-CmdPause.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  CrusaderHD-CmdPause.zip" | Set-Content -Encoding ascii SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: CrusaderHD-CmdPause
+          path: |
+            CrusaderHD-CmdPause.zip
+            SHA256SUMS.txt
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/tags/release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: CrusaderHD-CmdPause
+      - name: Publish the verified build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          gh release create release CrusaderHD-CmdPause.zip SHA256SUMS.txt \
+            --verify-tag --draft --title 'CrusaderHD - CmdPause' \
+            --notes 'Portable Windows launcher for Stronghold Crusader HD and Stronghold Crusader Extreme HD. Pause the simulation while issuing supported commands and customize keyboard shortcuts for each game. Extract the full ZIP and see README.txt for installation and controls. A supported game installation is required. This release is unsigned. [Code signing policy](https://github.com/SloulDesTucs/CrusaderHD-CmdPause/blob/main/SIGNING.md).'
+          gh release edit release --draft=false --latest
