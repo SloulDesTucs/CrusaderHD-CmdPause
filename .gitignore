@@ -1,0 +1,13 @@
+# Build outputs
+*.exe
+*.dll
+*.pdb
+*.zip
+dist/
+build/
+# Local settings and editor files
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
