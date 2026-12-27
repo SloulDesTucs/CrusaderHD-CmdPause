@@ -17,7 +17,7 @@ $previousLicense = Join-Path $support 'LICENSE.txt'
 if (Test-Path -LiteralPath $previousLicense -PathType Leaf) {
     Remove-Item -LiteralPath $previousLicense
 }
-Copy-Item -LiteralPath "$root\Changelog.txt" -Destination $dist -Force
+Copy-Item -LiteralPath "$root\CHANGELOG.txt" -Destination $dist -Force
 & $compiler /nologo /target:winexe "/out:$support\Hotkeys.exe" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Xml.dll "$root\support\Hotkeys.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Hotkeys compilation failed.' }
 & $compiler /nologo /target:winexe "/out:$dist\CrusaderHD - CmdPause.exe" /reference:System.Windows.Forms.dll "$root\support\CrusaderHD - CmdPause.cs"
