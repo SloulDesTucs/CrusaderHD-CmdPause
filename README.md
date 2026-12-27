@@ -13,5 +13,7 @@ Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1` from the
 repository root to build the portable package in `dist`. The build uses the
 Windows .NET Framework compiler and requires no game files.
 
+[Changelog](Changelog.txt)
+
 The project's original source is available under the [MIT License](LICENSE).
 See the [code signing policy](SIGNING.md) for the current signing status.
