@@ -200,7 +200,7 @@ other issues resulting from use. Keep backups of custom hotkey profiles.
 6. Licenses
 --------------------------------------------------------------------------------
 The original launcher code is licensed under the MIT License in
-"LICENSE.txt". Stronghold Crusader and Stronghold Crusader Extreme
+"support\LICENSE.txt". Stronghold Crusader and Stronghold Crusader Extreme
 remain the property of their respective rights holders.
 
 

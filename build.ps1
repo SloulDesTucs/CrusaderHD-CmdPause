@@ -12,8 +12,9 @@ foreach ($file in @('GameDiscovery.ps1','Hotkeys.cs','mod-info.json','StartLaunc
     Copy-Item -LiteralPath (Join-Path "$root\support" $file) -Destination $support -Force
 }
 Copy-Item -LiteralPath "$root\README.txt" -Destination $dist -Force
-Copy-Item -LiteralPath "$root\LICENSE" -Destination "$dist\LICENSE.txt" -Force
-$previousLicense = Join-Path $support 'LICENSE.txt'
+Copy-Item -LiteralPath "$root\LICENSE" -Destination "$dist\LICENSE" -Force
+Copy-Item -LiteralPath "$root\LICENSE" -Destination "$support\LICENSE.txt" -Force
+$previousLicense = Join-Path $dist 'LICENSE.txt'
 if (Test-Path -LiteralPath $previousLicense -PathType Leaf) {
     Remove-Item -LiteralPath $previousLicense
 }
