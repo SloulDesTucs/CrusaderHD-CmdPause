@@ -22,6 +22,9 @@ jobs:
         run: |
           .\build.ps1
           .\dist\support\TacticalPauseLauncher.ps1 -ValidateOnly
+      - name: Package the validated build
+        shell: powershell
+        run: |
           Compress-Archive -Path .\dist\* -DestinationPath .\CrusaderHD-CmdPause.zip
           $hash = (Get-FileHash .\CrusaderHD-CmdPause.zip -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  CrusaderHD-CmdPause.zip" | Set-Content -Encoding ascii SHA256SUMS.txt
